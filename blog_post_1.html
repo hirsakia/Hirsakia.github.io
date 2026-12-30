@@ -3,134 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hirsa Kia's Projects</title>
+    <title>TD learning with linear function approximation and state aggregation | Hirsa Kia</title>
+    <meta name="description" content="When does temporal difference learning converge? A proof for state-aggregated features.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #1F1F1F;
-            color: #E6E6E6;
-            line-height: 1.6; /* Set the line-height for the body */
-        }
-        header {
-            background-color: #E6E6E6;
-            color: #1F1F1F;
-            padding: 2em 1em; /* Increased padding to make the header bar wider */
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
-        .header-img {
-            display: flex;
-            align-items: center;
-            margin-left: 5em; /* Adjust this value to move the image further to the right */
-        }
-        header img {
-            width: 150px;
-            height: 150px;
-        }
-        header h1 {
-            margin: 0;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        nav {
-            background-color: #E6E6E6;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-        nav a {
-            color: #1F1F1F;
-            padding: 1em;
-            text-decoration: none;
-            display: inline-block;
-            transition: background-color 0.3s ease, border-radius 0.3s ease; /* Added transition for smooth effect */
-        }
-        nav a:hover {
-            background-color: #D6596C;
-            border-radius: 15px; /* Smooth rectangle corners */
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2em;
-        }
-        .section {
-            margin: 2em 0;
-        }
-        .section h2 {
-            color: #D6596C;
-        }
-        .projects img {
-            max-width: 100%;
-            height: auto;
-        }
-        .contact-info {
-            list-style: none;
-            padding: 0;
-        }
-        .contact-info li {
-            margin: 0.5em 0;
-        }
-        .contact-info a {
-            color: #D6596C; /* Change this color to your desired hyperlink color */
-            text-decoration: none;
-        }
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 1em 0;
-            position: fixed;
-            width: 100%;
-            bottom: 0;
-        }
-    </style>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Projects</h1>
-    </header>
+
     <nav>
         <a href="index.html#about">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="cv.pdf">CV</a>
     </nav>
-    <div class="container">
-        <section id="projects" class="section">
-            <h2>TD Learning Convergence Analysis</h2>
+
+    <main class="post">
+        <h1>TD learning with linear function approximation and state aggregation</h1>
+        <p class="date">July 2024</p>
+
             
             <div class="abstract">
-                <h3>Abstract</h3>
+                <h2>Abstract</h2>
                 <p>We analyze the convergence of TD learning with linear function approximation through the lens of optimization and target forces in state-aggregated environments. Using matrix decomposition and eigenvalue analysis, we examine three scenarios: standard unit directions, one-dimensional, and n-dimensional feature spaces. Our analysis proves that convergence is independent of feature space dimensionality and requires only the existence of a suitable probability distribution. We show these convergence properties hold across scalar and tabular cases. The results extend to cases where the feature norm equality assumption is relaxed to parent's feature norm larger than expectation of feature norms of the children.</p>
             </div>
         
             <div class="section-content">
-                <h3>Introduction</h3>
+                <h2>Introduction</h2>
                 <p>Our focus is on providing a comprehensive analysis of the convergence of TD with linear function approximation by examining its formulation within the context of feature representation and state aggregation. We assume an environment characterized by states with associated features, represented in a feature matrix \(\Phi\), and we explore the dynamics of convergence influenced by various parameters including the probability transition matrix \(P\), and the diagonal matrix \(D\) that encapsulates update distributions.</p>
                 
                 <p>Our findings demonstrate that the existence of a suitable probability distribution is a sufficient condition for convergence, irrespective of the feature space dimensions. We further extend our analysis to special cases, such as scalar and tabular feature spaces, providing a nuanced understanding of the underlying dynamics in these simplified scenarios. The idea of this report is inspired by corollary 2 of the paper by Asadi et al.</p>
         
-                <h3>Definitions</h3>
+                <h2>Definitions</h2>
                 <p>We define \(\phi_i\) as the feature of state \(i\), where \(\phi_i=\|\phi_i\|e_i\) with \(\|\phi_i\|\) as its norm and \(e_i\) as its direction in the form of a row vector (we assume \(\|\phi_i\|=1\) for all the states). Rows of matrix \(\Phi\) are features \(\phi_i\) of each state. Matrix \(D\) is a diagonal matrix with entries \(d_i\) less than one and trace equal to 1. \(ij\)-th element of probability transition matrix \(P\), written as \(P_{ij}\), is equivalent to \(P(s_j|s_i)\).</p>
         
-                <h3>Assumptions</h3>
+                <h2>Assumptions</h2>
                 <ul>
                     <li>We assume directions are either aligned or orthogonal to each other.</li>
                     <li>For the first scenario, we assume for now that directions (\(e_i\)) are standard unit vectors. For the second and third (1-D and n-D) we assume orthonormal feature vectors.</li>
                 </ul>
         
-                <h3>Transforming the Original Formulation</h3>
+                <h2>Transforming the Original Formulation</h2>
                 <p>Using the notion of optimization and target forces, optimization force can be written as:</p>
                 <p>\[ M_w=\Phi^\top D \Phi=\sum_{i=1}^n d_i e_i^\top e_i \]</p>
         
@@ -163,7 +78,7 @@
         
                 <p>The main idea is to ensure the upper bound of the spectral radius of \(\gamma (M_w)^{-1} M_{\theta}\) is 1, to be able to guarantee the convergence of TD.</p>
         
-                <h3>Scenario 1: Standard Unit Directions</h3>
+                <h2>Scenario 1: Standard Unit Directions</h2>
                 <p>Notice that in the right parenthesis, the summation over \(i\) describes matrices with only 1 row containing non-zero elements (since \(e_i^{\top}\) is a standard unit vector). Using that we can write:</p>
                 <p>\[ \gamma (M_w)^{-1} M_{\theta} = \gamma \sum_{S_i \subset S} \sum_{s \in S_i} \frac{d(s)}{\sum_{s \in S_i} d(s)} e_i^\top \sum_{s^\prime \in S^\prime} P(s^\prime | s) e_{s^\prime} = \]</p>
                 <p>\[\gamma \sum_{S_i \subset S} \sum_{s \in S_i} \frac{d(s)}{\sum_{s \in S_i} d(s)} e_i^\top \Big(\sum_{s^\prime \in S_1} P(s^\prime | s) e_1 + \cdots + \sum_{s^\prime \in S_m} P(s^\prime | s) e_m\Big) \]</p>
@@ -172,35 +87,35 @@
                 <p>\[ \gamma e_p^\top \frac{1}{\sum_{s \in S_p} d(s)} \sum_{s \in S_p} d(s) \Big(\sum_{s^\prime \in S_1} P(s^\prime | s) e_1 + \cdots + \sum_{s^\prime \in S_m} P(s^\prime | s) e_m \Big) \]</p>
         
                 <div class="lemma">
-                    <h4>Lemma 1</h4>
+                    <h3>Lemma 1</h3>
                     <p>Matrix \((M_w)^{-1}M_{\theta}\) is a stochastic matrix.</p>
                 </div>
         
                 <div class="proof">
-                    <h4>Proof</h4>
+                    <h3>Proof</h3>
                     <p>To show that a given matrix is a stochastic matrix, we need to prove that it has no negative entry and the summation of each row is equal to 1. To show the matrix \((M_w)^{-1}M_{\theta}\) is a stochastic matrix, we check each row of the matrix. We know \(p\)-th row of the matrix \((M_w)^{-1}M_{\theta}\) can be written as:</p>
                     <p>\[\frac{1}{\sum_{s\in S_p}d(s)}\sum_{s\in S_p}  d(s) \Bigl[\sum_{s^\prime\in S_1} P(s^\prime|s) \quad,\quad\cdots\quad,\quad\sum_{s^\prime\in S_m}P(s^\prime|s) \Bigr]\]</p>
                     <p>Since each term is a non-negative value the first part is proved. For the second part we can rewrite the equation as:</p>
                     <p>\[\frac{1}{\sum_{s\in S_p}d(s)}\sum_{s\in S_p}  d(s) \Bigl[\sum_{s^\prime\in S_1} P(s^\prime|s) +\cdots+\sum_{s^\prime\in S_m}P(s^\prime|s) \Bigr]\]</p>
                     <p>The probabilities inside the bracket are for each state and hence the summation would be equal to 1:</p>
                     <p>\[\frac{1}{\sum_{s\in S_p}d(s)}\sum_{s\in S_p}  d(s)=1\]</p>
-                    <p>Since this is true for each row, we proved that the matrix is \((M_w)^{-1}M_{\theta}\) is a stochastic matrix.</p>
+                    <p>Since this is true for each row, we proved that \((M_w)^{-1}M_{\theta}\) is a stochastic matrix.</p>
                 </div>
         
                 <div class="theorem">
-                    <h4>Theorem 1</h4>
+                    <h3>Theorem 1</h3>
                     <p>Maximum absolute eigenvalue of the matrix \(\gamma (M_w)^{-1}M_{\theta}\) is \(\gamma\).</p>
                 </div>
         
                 <div class="proof">
-                    <h4>Proof</h4>
+                    <h3>Proof</h3>
                     <p>Since from lemma 1 we know that \((M_w)^{-1}M_{\theta}\) is a stochastic matrix, then its eigenvalues lie in the unit circle of complex plane. Multiplying it by \(\gamma\) would shrink the unit circle, resulting in the maximum eigenvalue of \(\gamma\).</p>
                 </div>
         
-                <h3>Scenario 2: Orthonormal Directions</h3>
+                <h2>Scenario 2: Orthonormal Directions</h2>
                 <p>We drop the cartesian unit vector assumption. Here we only assume that the state features are orthonormal to each other.</p>
         
-                <h4>1-D Feature Space</h4>
+                <h3>1-D Feature Space</h3>
                 <p>In case of scalar, since there is only 1 direction, we have only one cluster (\(S=S_1\)) and equation turns into:</p>
                 <p>\[ \gamma (M_w)^{-1} M_{\theta} = \sum_{S_i \subset S} \sum_{s \in S_i} \frac{\gamma d(s)}{\sum_{s \in S_i} d(s)} e_i^\top \sum_{j=1}^n P(s^\prime | s) e_j\]</p>
         
@@ -211,43 +126,40 @@
         
                 <p>It can be observed that all the parents and children would contribute to the final value of optimization and target forces.</p>
         
-                <h4>n-D Feature Space</h4>
+                <h3>n-D Feature Space</h3>
                 <p>In case of Tabular, since there are \(n\) directions, each cluster is assigned only one state (\(S_i=\{s_i\}\)) and equation turns into:</p>
-                <p>\[ \gamma (M_w)^{-1} M_{\theta} = (\Phi^\top D \Phi)^{-1}\Phi^\top DP \Phi= \Phi^{-1} D^{-1} \Phi^{-\top}\Phi^\top DP \Phi= \gamma \Phi^\top P \Phi \]</p>
+                <p>\[ \gamma (M_w)^{-1} M_{\theta} = \gamma (\Phi^\top D \Phi)^{-1}\Phi^\top DP \Phi= \gamma \Phi^{-1} D^{-1} \Phi^{-\top}\Phi^\top DP \Phi= \gamma \Phi^{-1} P \Phi \]</p>
         
-                <p>It can be easily proved that \(\Phi\) is an orthogonal matrix, hence its spectral radius is equal to 1 and \(\phi^{-1}=\phi^\top\). Eigenvalue problem can be written as:</p>
-                <p>\[ \gamma \Phi^\top P \Phi v = \lambda v \quad \Rightarrow \quad \max_{v, \text{ s.t. } \|v\|=1}\gamma \|\Phi^\top P \Phi v\| = \lambda \|v\| = \lambda \]</p>
+                <p>The rows of \(\Phi\) are orthonormal, so \(\Phi\) is invertible. That makes \(\Phi^{-1} P \Phi\) similar to \(P\): both have the same eigenvalues. \(P\) is a stochastic matrix, so its largest absolute eigenvalue is 1, and therefore</p>
+                <p>\[ \rho\bigl(\gamma (M_w)^{-1} M_{\theta}\bigr) = \gamma \rho(P) = \gamma \]</p>
         
-                <p>We can use it to write:</p>
-                <p>\[ \max_{v, \text{ s.t. } \|v\|=1}\gamma \|\Phi^\top P \Phi v\| \leq \max_{v, \text{ s.t. } \|v\|=1}\|\Phi^\top (P \Phi v)\| \]\[\leq \max_{v, \text{ s.t. } \|v\|=1}\|P \Phi v\| \leq \max_{v, \text{ s.t. } \|v\|=1}\|\Phi v\| \leq \max_{v, \text{ s.t. } \|v\|=1} \|\Phi\| \|v\| \leq \|v\| = 1 \]</p>
-        
-                <h4>Intermediate Case: m-dimensional Feature Space</h4>
+                <h3>Intermediate Case: m-dimensional Feature Space</h3>
                 <p>Consider the case where feature space dimension m is less than number of states n. States sharing the same feature direction form clusters \(S_i\) for \(i=1,\ldots,m\). For states in cluster \(S_p\) (corresponding to row p of the matrix), the p-th row of \(\gamma (M_w)^{-1}M_{\theta}\) can be written as:</p>
                 <p>\[ \frac{\gamma}{\sum_{s\in S_p}d(s)}\sum_{s\in S_p}  d(s) \Bigl[\sum_{s^\prime\in S_1} P(s^\prime|s) \quad,\quad\cdots\quad,\quad\sum_{s^\prime\in S_m}P(s^\prime|s) \Bigr] \]</p>
         
                 <div class="lemma">
-                    <h4>Lemma 2</h4>
+                    <h3>Lemma 2</h3>
                     <p>Matrix \((M_w)^{-1}M_{\theta}\) is a stochastic matrix.</p>
                 </div>
         
                 <div class="proof">
-                    <h4>Proof</h4>
+                    <h3>Proof</h3>
                     <p>Each row is a non-negative vector since both \(d(s)\) and \(P(s^\prime|s)\) are non-negative. For row sum:</p>
                     <p>\[ \frac{\gamma}{\sum_{s\in S_p}d(s)}\sum_{s\in S_p}  d(s) \Bigl[\sum_{s^\prime\in S_1} P(s^\prime|s) +\cdots+\sum_{s^\prime\in S_m}P(s^\prime|s) \Bigr] = \gamma \]</p>
                     <p>since \(P\) is stochastic and the term in square brackets sums to 1.</p>
                 </div>
         
                 <div class="theorem">
-                    <h4>Theorem 2</h4>
+                    <h3>Theorem 2</h3>
                     <p>Maximum absolute eigenvalue of matrix \(\gamma (M_w)^{-1}M_{\theta}\) is \(\gamma\).</p>
                 </div>
         
                 <div class="proof">
-                    <h4>Proof</h4>
+                    <h3>Proof</h3>
                     <p>From the lemma, \((M_w)^{-1}M_{\theta}\) is stochastic, therefore its eigenvalues lie in the unit circle of complex plane. Multiplying by \(\gamma\) shrinks the unit circle, resulting in maximum eigenvalue of \(\gamma\).</p>
                 </div>
         
-                <h3>Outcomes</h3>
+                <h2>Outcomes</h2>
                 <p>In all three scenarios we observed that:</p>
                 <ul>
                     <li>Convergence does not depend on the feature space size.</li>
@@ -256,10 +168,12 @@
         
                 <p>It can also be shown that in all three scenarios we can relax the assumption \(\|\phi(s)\|=1\) by replacing it with the assumption that for each state \(\gamma \|\phi(s^\prime)\| \leq \|\phi(s)\|\) (in actuality \(\gamma E(\|\phi(s^\prime)\|)\leq \|\phi(s)\|\) is enough). In that case, again, the convergence is guaranteed.</p>
         
-                <h3>Acknowledgments</h3>
+                <h2>Acknowledgments</h2>
                 <p>I want to express my sincere gratitude to Dr. Asadi for providing the insightful idea and offering invaluable support throughout this work.</p>
             </div>
-        </section>
-    </div>
+    </main>
+
+    <footer>&copy; Hirsa Kia</footer>
+
 </body>
 </html>

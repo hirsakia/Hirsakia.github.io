@@ -3,222 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hirsa Kia's Blog</title>
+    <title>Blog | Hirsa Kia</title>
+    <meta name="description" content="Posts by Hirsa Kia on reinforcement learning, control and linear algebra.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
-        /* Shared Color Palette Variables */
-        :root {
-            --bg-dark: #1F1F1F;
-            --text-light: #E6E6E6;
-            --khaki: #D4C4A8;
-            --light-blue: #8AB4F8;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* Navbar Styling */
-        nav {
-            background-color: var(--text-light);
-            padding: 1em;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav a {
-            color: var(--bg-dark);
-            padding: 1em;
-            text-decoration: none;
-            display: inline-block;
-            transition: background-color 0.3s ease, border-radius 0.3s ease;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            background-color: var(--khaki);
-            border-radius: 15px;
-            color: var(--bg-dark);
-        }
-
-        /* The 'Active' state for the current page */
-        nav a.active {
-            background-color: var(--khaki);
-            border-radius: 15px;
-            color: var(--bg-dark);
-        }
-
-        /* Two-Column Layout (Matching Index) */
-        .main-content {
-            display: flex;
-            align-items: flex-start;
-            max-width: 1100px;
-            margin: 4em auto;
-            padding: 0 2em;
-            padding-bottom: 6em; 
-        }
-
-        .header-img {
-            width: 250px;
-            flex-shrink: 0;
-            margin-right: 3em; 
-            text-align: left;
-        }
-
-        .header-img img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-        }
-
-        .header-img h1 {
-            margin: 0;
-            margin-bottom: 1em;
-        }
-
-        .contact-info {
-            list-style: none;
-            padding: 0;
-            margin: 0.5em 0 0 0;
-        }
-
-        .contact-info li {
-            margin: 0.5em 0;
-        }
-
-        .contact-info a {
-            color: var(--text-light);
-            text-decoration: none;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-info i {
-            color: var(--light-blue);
-            margin-right: 0.5em;
-        }
-
-        .header-text {
-            flex-grow: 1;
-            min-width: 0;
-        }
-
-        /* Blog Section Specifics */
-        .section {
-            margin-bottom: 3em;
-            text-align: left;
-        }
-
-        .section h2 {
-            color: var(--khaki);
-            border-bottom: 2px solid #333;
-            padding-bottom: 0.5em;
-            margin-bottom: 1em;
-            margin-top: 0;
-        }
-
-        .blog-list {
-            list-style-type: none; /* Removes the default bullet points for a cleaner look */
-            padding: 0;
-        }
-
-        .blog-list li {
-            font-size: 1.1em;
-            margin-bottom: 1em;
-            padding: 1em;
-            background-color: #2A2A2A; /* Slight highlight for the blog cards */
-            border-radius: 8px;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .blog-list li:hover {
-            transform: translateX(10px); /* Cool slide effect when hovering */
-            background-color: #333;
-        }
-
-        .blog-list a {
-            color: var(--light-blue);
-            text-decoration: none;
-            display: block; /* Makes the whole box clickable */
-        }
-
-        /* Footer */
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 1em 0;
-            position: fixed;
-            width: 100%;
-            bottom: 0;
-            z-index: 1000;
-        }
-
-        @media (max-width: 768px) {
-            .main-content {
-                flex-direction: column;
-                align-items: center;
-                margin: 2em auto;
-            }
-            .header-img {
-                margin-right: 0;
-                margin-bottom: 2em;
-                text-align: center;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav>
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Projects</a>
-        <a href="blog.html" class="active">Blog</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="blog.html" aria-current="page">Blog</a>
         <a href="cv.pdf">CV</a>
     </nav>
 
-    <div class="main-content">
-        
-        <div class="header-img">
-            <img src="Images/IMG_2420.JPG" alt="Photo of Hirsa Kia">
-            <h1>Hirsa Kia</h1>
-            <ul class="contact-info">
-                <li><a href="mailto:hirsa.kia@temple.edu"><i class="fas fa-envelope"></i>Email</a></li>
-                <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i>Google Scholar</a></li>
-                <li><a href="https://www.linkedin.com/in/hirsakia/" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
-                <li><a href="https://github.com/hirsakia" target="_blank"><i class="fab fa-github"></i>GitHub</a></li>
-            </ul>
-        </div>
+    <div class="page">
 
-        <div class="header-text">
-            <section id="Blog" class="section">
-                <h2>Blog Posts</h2>
-                <ul class="blog-list">
-                    <li><a href="blog_post_1.html">TD with Linear Function Approximation in State Aggregated Setting (Technical Report)</a></li>
-                    <li><a href="blog_post_4.html">Autotuning Control Convergence Proof</a></li>
-                    <li><a href="blog_post_2.html">A Simple Interpretation of Eigenvectors</a></li>
-                    <li><a href="blog_post_3.html">Textbook & Paper Suggestions to Beginners</a></li>
+        <header class="me">
+            <img src="Images/IMG_2420.JPG" alt="Hirsa Kia" width="150" height="150">
+            <h1>Hirsa Kia</h1>
+            <p>PhD candidate in computer science, Temple University</p>
+            <ul>
+                <li><a href="mailto:hirsa.kia@temple.edu"><i class="fas fa-envelope" aria-hidden="true"></i>hirsa.kia@temple.edu</a></li>
+                <li><a href="https://github.com/hirsakia"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/hirsakia/"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&amp;hl=en"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
+            </ul>
+        </header>
+
+        <main>
+            <section class="about">
+                <h2>Blog</h2>
+                <ul class="posts">
+                    <li>
+                        <a href="blog_post_1.html">TD learning with linear function approximation and state aggregation</a>
+                        <p>When does temporal difference learning converge? A proof for state-aggregated features. July 2024</p>
+                    </li>
+                    <li>
+                        <a href="blog_post_4.html">Why the autotuning controllers converge</a>
+                        <p>Two controllers take turns, watch only the received current, and still find the best pair of capacitances. August 2024</p>
+                    </li>
+                    <li>
+                        <a href="blog_post_2.html">A simple interpretation of eigenvectors</a>
+                        <p>What they do to a circle, and why they are worth computing. July 2024</p>
+                    </li>
+                    <li>
+                        <a href="blog_post_3.html">Textbooks and courses for beginners</a>
+                        <p>Reinforcement learning, optimization, neural networks and linear algebra. July 2024</p>
+                    </li>
                 </ul>
             </section>
-        </div>
+        </main>
     </div>
 
-    <footer>
-        &copy; <span id="copyright-year"></span> Hirsa Kia. All rights reserved.
-    </footer>
+    <footer>&copy; Hirsa Kia</footer>
 
-    <script>
-        document.getElementById('copyright-year').textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>

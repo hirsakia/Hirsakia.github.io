@@ -4,471 +4,410 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hirsa Kia</title>
-    <meta name="description" content="Hirsa Kia, a Computer Science PhD student at Temple University. Learn more about my research, projects, and contact information.">
-    <meta name="keywords" content="Hirsa Kia, Computer Science, PhD, Temple University, Mechanical Engineering, Research, Projects">
+    <meta name="description" content="Hirsa Kia, PhD candidate in computer science at Temple University. Machine learning for supply chains, fraud, language models and battery-free medical implants. Looking for a summer 2027 internship.">
+    <meta property="og:title" content="Hirsa Kia">
+    <meta property="og:description" content="PhD candidate in computer science at Temple University. Machine learning for tight limits: one GPU, a few milliwatts, or data that keeps changing.">
+    <meta property="og:image" content="https://hirsakia.github.io/Images/preview.jpg">
+    <meta property="og:url" content="https://hirsakia.github.io/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hirsakia.github.io/">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
-    :root {
-        --bg-dark: #1F1F1F;
-        --text-light: #E6E6E6;
-        --khaki: #D4C4A8;
-        --light-blue: #8AB4F8;
-        --card-bg: #2A2A2A;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-        /* Global font change */
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        margin: 0; padding: 0;
-        background-color: var(--bg-dark);
-        color: var(--text-light);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    h1, h2, .header-title {
-        font-weight: 700;
-        letter-spacing: -0.02em; 
-    }
-
-    nav {
-        background-color: var(--text-light);
-        padding: 1em; text-align: center;
-        position: sticky; top: 0; z-index: 1000;
-    }
-    nav a {
-        color: var(--bg-dark); padding: 1em;
-        text-decoration: none; display: inline-block;
-        transition: all 0.3s ease; font-weight: bold;
-    }
-    nav a:hover { background-color: var(--khaki); border-radius: 15px; }
-    .main-content {
-        display: flex; align-items: flex-start;
-        max-width: 1300px; margin: 2em auto;
-        padding: 0 2em 6em 2em;
-    }
-    .header-img { width: 250px; flex-shrink: 0; margin-right: 2em; }
-    .header-img img { width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1em; }
-    .header-img h1 { color: var(--light-blue); margin: 0; }
-    .contact-info { list-style: none; padding: 0; margin-top: 1em; }
-    .contact-info li { margin: 0.5em 0; }
-    .contact-info a { color: var(--text-light); text-decoration: none; }
-    .contact-info i { color: var(--light-blue); margin-right: 0.5em; width: 20px; text-align: center; }
-    .header-text { flex-grow: 1; min-width: 0; }
-    .section { margin-bottom: 4em; scroll-margin-top: 100px; }
-    .section h2 { color: var(--light-blue); border-bottom: 2px solid #333; padding-bottom: 0.5em; margin-bottom: 1.5em; }
-    .section a, .section a:visited, .section a:active { color: var(--light-blue) !important; }
-    .section a:hover { color: var(--khaki) !important; text-decoration: underline; }
-    .accordion-item { background-color: var(--card-bg); border-radius: 8px; margin-bottom: 0.8em; overflow: hidden; transition: transform 0.2s; }
-    .accordion-header { padding: 1.1em; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: bold; user-select: none; }
-    .parent-category { background-color: #333; border: 1px solid #444; }
-    .parent-category .header-title { color: var(--light-blue); font-size: 1.1em; }
-    .parent-category .header-title i { margin-right: 12px; }
-    .child-project { background-color: #252525; margin-left: 1.5em; border-left: 2px solid var(--khaki); }
-    .child-project .header-title { color: var(--khaki); font-size: 0.95em; }
-    .chevron { transition: transform 0.3s; font-size: 0.8em; opacity: 0.7; }
-    .accordion-header.open .chevron { transform: rotate(180deg); }
-    .accordion-body { display: none; padding: 0 1.5em 1.2em 1.5em; }
-    .accordion-body.open { display: block; }
-    .accordion-body ul { padding-left: 1.2em; margin: 0.5em 0; }
-    .accordion-body li { margin-bottom: 0.6em; font-size: 0.95em; text-align: justify; }
-    .pub-list { display: flex; flex-direction: column; gap: 1.2em; }
-    .pub-item { display: flex; gap: 1.5em; border-left: 2px solid var(--light-blue); padding-left: 1.2em; }
-    .pub-year { font-weight: bold; color: var(--khaki); min-width: 50px; }
-    .pub-detail strong { color: var(--text-light); }
-    .pub-detail a { font-size: 0.8em; border: 1px solid var(--light-blue); padding: 2px 8px; border-radius: 4px; color: var(--light-blue); text-decoration: none; display: inline-block; margin-top: 5px; transition: 0.2s; }
-    .pub-detail a:hover { background: var(--light-blue); color: var(--bg-dark); }
-    footer { background-color: #333; color: white; text-align: center; padding: 1em 0; position: fixed; width: 100%; bottom: 0; z-index: 1000; }
-    @media (max-width: 768px) { .main-content { flex-direction: column; align-items: center; } .header-img { margin-right: 0; text-align: center; margin-bottom: 2em; } .child-project { margin-left: 0.5em; } }
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <nav>
         <a href="#about">About</a>
-        <a href="#projects">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="blog.html">Blog</a>
         <a href="cv.pdf">CV</a>
     </nav>
 
-    <div class="main-content">
-        <div class="header-img">
-            <img src="Images/IMG_2420.JPG" alt="Hirsa Kia">
+    <div class="page">
+
+        <header class="me">
+            <img src="Images/IMG_2420.JPG" alt="Hirsa Kia" width="150" height="150">
             <h1>Hirsa Kia</h1>
-            <ul class="contact-info">
-                <li><a href="mailto:hirsa.kia@temple.edu"><i class="fas fa-envelope"></i>Email</a></li>
-                <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i>Google Scholar</a></li>
-                <li><a href="https://www.linkedin.com/in/hirsakia/" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
-                <li><a href="https://github.com/hirsakia" target="_blank"><i class="fab fa-github"></i>GitHub</a></li>
+            <p>PhD candidate in computer science, Temple University</p>
+            <ul>
+                <li><a href="mailto:hirsa.kia@temple.edu"><i class="fas fa-envelope" aria-hidden="true"></i>hirsa.kia@temple.edu</a></li>
+                <li><a href="https://github.com/hirsakia"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/hirsakia/"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&amp;hl=en"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
             </ul>
-        </div>
+        </header>
 
-        <div class="header-text">
-            <section id="about" class="section">
-                <h2>About Me</h2>
-                <p>Hello! I'm Hirsa Kia, a Computer Science PhD student at Temple University. Under the supervision of <a href="https://www.kkant.net" target="_blank">Krishna Kant</a>, I work on reconfigurable intra-body networks. Previously, I completed my MSc in Mechanical Engineering at the University of Tehran, working at <a href="https://cast-tech.ir/">CAST lab</a> on humanoid robots under <a href="https://scholar.google.com/citations?hl=en&user=Cz1X5e8AAAAJ">Aghil Yousefi-Koma</a>.</p>
+        <main>
+
+            <!-- ===== About ===== -->
+            <section id="about" class="about">
+                <p class="lead">I build machine learning for tight limits: language models that must fit on one GPU, medical implants that run on milliwatts, and data that keeps changing.</p>
+                <p>My PhD, advised by <a href="https://www.kkant.net">Krishna Kant</a>, is about implants without batteries: what they send, when they charge, and how they recover after losing power. Before that I worked on walking control and state estimation for the SURENA humanoid robots at the <a href="https://cast-tech.ir/">CAST lab</a> of the University of Tehran, under <a href="https://scholar.google.com/citations?hl=en&amp;user=Cz1X5e8AAAAJ">Aghil Yousefi-Koma</a>.</p>
+                <p>I expect to finish in January 2028 and am looking for a <strong>machine learning internship in summer 2027</strong>. <a href="mailto:hirsa.kia@temple.edu">Write to me</a> or read <a href="cv.pdf">my CV</a>.</p>
             </section>
 
-            <section id="projects" class="section">
-                <h2>Research & Projects</h2>
+            <!-- ===== Projects ===== -->
+            <section id="projects">
+                <h2>Projects</h2>
+                <p class="note">Independent projects, apart from my PhD. Under each one is how it grew, version by version.</p>
 
-                <!-- ===== Intra-body Networks ===== -->
-                <div class="accordion-item parent-category">
-                    <div class="accordion-header">
-                        <span class="header-title"><i class="fas fa-network-wired"></i> Intra-body Networks (CDMNs)</span>
-                        <span class="chevron">&#9660;</span>
+                <article class="project wide" id="alphaweave">
+                    <figure>
+                        <a href="alphaweave/index.html">
+                            <picture>
+                                <source media="(max-width: 600px)" srcset="Images/supply_map_tall.webp" width="780" height="960">
+                                <img src="Images/supply_map_wide.webp" width="1880" height="1000" alt="A network of supply links between companies. It falls into groups such as cloud and internet around Amazon, Google and Microsoft, drugs and health around Pfizer and Roche, retail around Walmart, aircraft and defense around Boeing and Airbus, chips around TSMC and Nvidia, and cars around Ford.">
+                            </picture>
+                        </a>
+                        <figcaption>Every dot is a company, every line a supply link that AlphaWeave read in an annual report. The colors are groups found from the lines alone. They turn out to be industries.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>AlphaWeave: who supplies whom, read from annual reports</h3>
+                        <p>A local 8B language model read 5,700 annual reports and checked every link that it found. Its answers taught a model 50 times smaller to do the same job with about <strong>900 times less GPU time</strong>. The small model then read 27,000 reports of 4,250 companies in 11 GPU minutes.</p>
+                        <p><strong>73% of its links are right, against 15% for a keyword search</strong> (100 each, graded blind by a stronger model). Suppliers whose customers did best then grew 4.6 points faster, beyond their own trend, than those whose customers did worst (95% range 2.8 to 6.6). Stock prices already knew: trading on it earned nothing measurable after costs.</p>
+                        <div class="more"><a href="alphaweave/index.html">Explore the map</a><a href="https://github.com/hirsakia/AlphaWeave">Code</a></div>
                     </div>
-                    <div class="accordion-body">
-                        
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Energy Transfer Strategies (WoWMoM, 2025)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>A battery-operated on-body node (OBN) wirelessly powers multiple implanted sensors and hubs in a Chronic Disease Management Network (CDMN) using Magnetic Resonance Communication (MRC), where adding receivers increases path loss for all (~1 dB per node).</li>
-                                    <li>We design centralized (greedy subset optimization), decentralized (probabilistic, autonomous harvesting), and hybrid strategies, evaluated in a calibrated simulation over 5,000–10,000 hours with supercapacitor-powered nodes and realistic physiological signals.</li>
-                                    <li>The centralized scheme sustains higher hub energy but is brittle to receiver-set sizing; the decentralized scheme is more robust and lower-overhead; the hybrid combines both advantages and remains stable across more network sizes. Published at <a href="https://ieeexplore.ieee.org/abstract/document/11026998">WoWMoM 2025</a>.</li>
-                                    <li>Ongoing work formulates receiver-subset selection as a contextual bandit (Linear Thompson Sampling) that adapts to non-stationary channels and outperforms all three baselines while remaining computationally tractable.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Energy–Accuracy Tradeoff (CHASE, 2025)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Implanted CDMN sensors must minimize communication energy over MRC links while preserving physiological signal fidelity at the hub—a direct energy-vs-accuracy tradeoff.</li>
-                                    <li>We design a closed-loop controller where a hub-side Kalman filter predicts incoming samples and a dynamically tuned threshold at the sensor suppresses redundant transmissions, achieving 30–67% fewer transmissions with 88–94% reconstruction accuracy across BVP, IBI, and glucose signals. Published at <a href="https://doi.org/10.1145/3721201.3721411">CHASE 2025</a>.</li>
-                                    <li>The simple Kalman filter outperforms the adaptive variant on resource-constrained nodes, and the controller converges rapidly even under abrupt signal perturbations (doubled/halved magnitude).</li>
-                                    <li>Ongoing work generalizes this into a selective communication framework with a sensor-side classifier, a hub-side predictor, and a manager that updates thresholds via instantaneous innovation-energy statistics or CUSUM-style cumulative drift detection.</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <details class="grown" open>
+                        <summary>Eight versions: from price patterns to reading every report</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V2</th><td>A graph neural network learns which stocks move together, from prices and company descriptions</td><td class="got">AUC 0.84 to 0.97 on links hidden from it</td></tr>
+                                <tr><th scope="row">V3</th><td>Monthly backtests, starting from Goldman Sachs, Johnson &amp; Johnson or Coca-Cola</td><td class="got">Sharpe ratio from -0.8 to 1.9</td></tr>
+                                <tr><th scope="row">V4</th><td>Rewritten for a fair test. Nearly all of the gain was the market's own</td><td class="got">Sharpe ratio 0.83, without the market 0.10</td></tr>
+                                <tr><th scope="row">V6</th><td>Price patterns were not enough. The links should come from company reports</td><td class="got">Groundwork</td></tr>
+                                <tr><th scope="row">V7</th><td>A local 8B model reads 5,700 reports and checks every link</td><td class="got">75% right, keyword search 30%</td></tr>
+                                <tr><th scope="row">V8</th><td>It teaches a model 50 times smaller, which reads 27,000 reports</td><td class="got">73% right, with 900 times less GPU time</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
 
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Autotuning of MRC Communications (DCOSS, 2024)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Efficient MRC power transfer requires maintaining resonance between transmitter and receiver LC circuits, but parameter drifts and body-medium changes detune the link and can drop efficiency from 50% to below 30%.</li>
-                                    <li>We design an adaptive capacitive controller that uses zeroth-order gradient estimation (sign of current change vs. sign of capacitance change) to climb back toward peak power transfer, with both fixed-step and adaptive-step variants. Published at <a href="https://ieeexplore.ieee.org/document/10621507">DCOSS 2024</a>.</li>
-                                    <li>The adaptive-step controller recovers over 99% of maximum power and settles within 0.7% of the optimal capacitance under both step and ramp perturbations, outperforming the fixed-step variant which exhibits tail-chasing oscillations between the two sides.</li>
-                                    <li>Ongoing work addresses network-wide retuning, where detuning at one link can trigger cascading failures via energy redistribution; a ReLU-based activation criterion replaces absolute-change triggers to suppress benign redistribution from causing unnecessary controller activations.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Through-the-body Comms (WiMob, 2024)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>A systematic comparison of Magnetic Resonance Coupling (MRC) and Ultrasonic Coupling (USC) for through-the-body wireless communication, combining on-body experiments with full-wave Sim4Life FDTD simulations on a 75-tissue anatomical model (Duke).</li>
-                                    <li>USC shows slightly lower attenuation at frequencies below ~10 MHz, but MRC delivers more consistent performance across frequencies, smaller in-body vs. on-body path-loss differences, and a sweet spot around 25–30 MHz where USC transducers become impractical to fabricate.</li>
-                                    <li>Key finding: the human body behaves nothing like a homogeneous medium—path loss vs. frequency is unimodal and depends on coil size and turns, invalidating standard analytical models derived from air propagation.</li>
-                                    <li>Results provide concrete design guidance (coil diameter, turn count, operating frequency) for next-generation intrabody networks. Published at <a href="https://ieeexplore.ieee.org/abstract/document/10770313">IEEE WiMob 2024</a>.</li>
-                                </ul>
-                            </div>
-                        </div>
-
+                <article class="project" id="rag">
+                    <figure>
+                        <img src="Images/rag_agent_answers.svg" width="720" height="424" alt="Answers to 100 test questions. Plain vector search: 47 percent right, 38 percent no answer, 15 percent wrong. V8: 63 percent right, 15 percent no answer, 22 percent wrong. V11: 74 percent right, 4 percent no answer, 23 percent wrong.">
+                        <figcaption>All three use the same 14B model. A language model graded the answers, and code compared the numbers. On 600 other answers, these grades agree with people's on 90.5%.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>RAG that answers questions about company reports</h3>
+                        <p>368 company reports look alike, so plain vector search gets only 47% of FinanceBench's test questions right. My version first finds the right report, then the right pages, and only then reads. With the same 14B model it <strong>gets 74% right</strong>, on one GPU and without any API.</p>
+                        <p>I also fine-tuned its small reranker on 5,000 questions made from SEC filings. All pages that a question needs are now among the first five <strong>98% of the time, up from 80%</strong> (400 questions about new companies). When a number is still missing, it searches again for exactly that number.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/RAG">Code</a></div>
                     </div>
-                </div>
+                    <details class="grown" open>
+                        <summary>From plain vector search to 74% right, version by version</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td colspan="2">Vector search over PDF and text files, with chat history and answers that name their source</td></tr>
+                                <tr><th scope="row">V2</th><td colspan="2">Keyword search joins in, questions are rewritten, a cross-encoder sorts the results</td></tr>
+                                <tr><th scope="row">V3</th><td colspan="2">An agent decides between the documents and a PostgreSQL database</td></tr>
+                                <tr><th scope="row">V4</th><td colspan="2">A summary in front of every chunk, a grade for every chunk, and a second try</td></tr>
+                                <tr><th scope="row">V5</th><td colspan="2">A graph of entities and relations as a third source</td></tr>
+                                <tr><th scope="row">V6</th><td>Finds the right one of 368 company reports and reads whole pages. The first version with a real test</td><td class="got">54% right, plain search 27%</td></tr>
+                                <tr><th scope="row">V7</th><td colspan="2">Experiment: writes the formula first and lets Python calculate</td></tr>
+                                <tr><th scope="row">V8</th><td>V6 with a newer embedding model</td><td class="got">58% right, plain search 40%</td></tr>
+                                <tr><th scope="row">V9, V10</th><td colspan="2">Experiment: the model picks its own steps</td></tr>
+                                <tr><th scope="row">V11</th><td>A catalog read from the covers, a trained reranker, a targeted second search, and a 14B model. V6 and V8 ran with an 8B model on all 150 questions, V11 on the 100 test questions</td><td class="got">74% right, plain search 47%</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
 
-                <!-- ===== RL, Control & Dynamics ===== -->
-                <div class="accordion-item parent-category">
-                    <div class="accordion-header">
-                        <span class="header-title"><i class="fas fa-wave-square"></i> RL, Control & Dynamics</span>
-                        <span class="chevron">&#9660;</span>
+                <article class="project" id="fraud">
+                    <figure>
+                        <img src="Images/fraud_alerts.svg" width="720" height="424" alt="The 100 highest alerts after the market shutdown. Trained once: 3 are real fraud. Retrained every two weeks: 65 are real fraud.">
+                        <figcaption>The 100 highest alerts after the shutdown.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Fraud detection under drift</h3>
+                        <p>Fraud models fail when criminals change tactics. After a dark market shut down, only 3 of the 100 highest alerts in the Elliptic Bitcoin data were real fraud. <strong>Retraining every two weeks raised that to 65.</strong></p>
+                        <p>I also put a credit-card fraud model (AUPRC 0.878) on AWS SageMaker, with Lambda, API Gateway and drift monitoring. On a million bank accounts, I checked who is wrongly flagged: 3% of the youngest customers, but 24% of the oldest.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fraud-Detection">Code</a></div>
                     </div>
-                    <div class="accordion-body">
-                        
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">SINDy+RL for Nonlinear Control</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Learns compact surrogate dynamics via Sparse Identification of Nonlinear Dynamics (SINDy) from limited interaction data and embeds them in a receding-horizon planner that optimizes action sequences over a rolling horizon.</li>
-                                    <li>Tested on two benchmarks: a swing-up pendulum (stationary dynamics, noisy observations) and a second-order oscillator with time-varying stiffness and damping across three distinct drift phases.</li>
-                                    <li>Online SINDy-RL adapts its sparse coefficients in real time, matching a neural-network model-based controller on tracking error (MSE 0.18 vs. 0.17) while remaining interpretable; the offline variant, fit once from limited data, converges to the wrong equilibrium on the pendulum, demonstrating the necessity of continual model updates.</li>
-                                    <li>Model-free DQN scores roughly two orders of magnitude worse (MSE 11.15) under the same nonstationary schedule, highlighting SINDy-RL's data efficiency and robustness to drifting dynamics.</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <details class="grown" open>
+                        <summary>Five versions: AUPRC 0.55 to 0.89</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">AUPRC, same test period</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>A graph neural network (GCN) on the network of transactions</td><td class="got"><span class="bar"><i style="width: 55%"></i></span>0.55</td></tr>
+                                <tr><th scope="row">V2</th><td>GraphSAGE, which learns from each transaction's neighbors</td><td class="got"><span class="bar"><i style="width: 67%"></i></span>0.67</td></tr>
+                                <tr><th scope="row">V3</th><td>XGBoost on the raw data and GraphSAGE's output together</td><td class="got"><span class="bar"><i style="width: 75%"></i></span>0.75</td></tr>
+                                <tr><th scope="row">V4</th><td>XGBoost on the raw data alone, five seeds: simpler and better</td><td class="got"><span class="bar"><i style="width: 80%"></i></span>0.80</td></tr>
+                                <tr><th scope="row">V5</th><td>Retrained every two weeks, as new labels arrive</td><td class="got"><span class="bar"><i style="width: 89%"></i></span>0.89</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
 
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Physics-Informed Neural Network for Cardiac Electrophysiology</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Implements a PINN in PyTorch that solves the FitzHugh-Nagumo reaction-diffusion system — modeling action potential propagation across a 2D cardiac tissue patch — trained purely from the governing PDEs with no simulation data (PDE residual + initial/boundary condition losses via automatic differentiation).</li>
-                                    <li>Forward solver (4×128 tanh network, 50K params) captures wave propagation with ~2% MAE against a finite-difference reference; inverse mode recovers the unknown diffusion coefficient D from 500 sparse "sensor" measurements, reaching the correct order of magnitude (15.6% error) from a 10× wrong initial guess.</li>
-                                    <li>Lottery ticket pruning reveals the network is heavily overparameterized: an 80%-pruned subnetwork (10K params) <em>outperforms</em> the full model by 8.2%, and 90% pruning (10× compression) stays within 3% of baseline — directly relevant to real-time clinical deployment.</li>
-                                    <li>Honest limitations documented: inverse problem parameter drift under extended training, and forward model wave attenuation at low collocation density. <a href="https://github.com/hirsakia/PINN">Full notebook</a>.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Multi-Library SINDy (In Progress)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Standard SINDy fits all state derivatives against a single monolithic candidate library, which wastes computation on irrelevant terms and limits the ability to encode per-variable prior knowledge.</li>
-                                    <li>Multi-Library SINDy assigns each state variable its own tailored function library, enabling variable-specific inductive biases (e.g., trigonometric terms for angular states, polynomial terms for translational states).</li>
-                                    <li>This reduces the effective search space per variable, lowering computational cost and improving identifiability without sacrificing SINDy's core sparse-regression machinery.</li>
-                                    <li>The goal is a drop-in extension that gives practitioners explicit control over model structure while preserving the interpretability and data efficiency of standard SINDy.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Macroeconomic Dynamics Discovery (Comp. Econ, 2025)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Builds an interpretable nonlinear dynamical model of four U.S. macroeconomic variables (unemployment, inflation, GDP per capita, interest rate) from quarterly FRED data spanning 1960–2022, interpolated to weekly frequency via cubic spline.</li>
-                                    <li>Transfer Entropy selects the interest rate as the dominant policy input over taxes, then SINDyC discovers a sparse 3D system of coupled nonlinear ODEs with only 6 nonzero terms, trained on 1960–2010 and validated on 2011–2022 with consistent error across 60/40, 70/30, and 80/20 splits.</li>
-                                    <li>Phase-plane analysis across three variable pairs maps out stability regions: e.g., higher interest rates expand the stable inflation band, and inflation below ~3% triggers a Phillips-curve reversal where falling inflation drives rising unemployment.</li>
-                                    <li>Published in <a href="https://link.springer.com/article/10.1007/s10614-025-11012-0">Computational Economics (2025)</a>. Two case studies demonstrate model application to current economic conditions and the projected impact of a Fed rate cut to 1%.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">TD Learning with State Aggregation</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Analyzes TD(0) convergence under linear function approximation by decomposing the update into optimization and target forces via the matrices M<sub>w</sub> = Φ<sup>⊤</sup>DΦ and M<sub>θ</sub> = Φ<sup>⊤</sup>DPΦ, where state aggregation groups states sharing the same feature direction into clusters.</li>
-                                    <li>Proves that (M<sub>w</sub>)<sup>−1</sup>M<sub>θ</sub> is a stochastic matrix across three scenarios — standard unit directions, 1-D (scalar), and n-D (tabular) feature spaces — guaranteeing the spectral radius of γ(M<sub>w</sub>)<sup>−1</sup>M<sub>θ</sub> is exactly γ, which ensures convergence.</li>
-                                    <li>Key result: convergence depends neither on feature-space dimensionality nor on the specific update distribution D — only the existence of such a distribution matters. The unit-norm assumption can be relaxed to γ𝔼[‖ϕ(s′)‖] ≤ ‖ϕ(s)‖.</li>
-                                    <li>Written up as a <a href="https://hirsakia.github.io/blog_post_1.html">blog post</a>, inspired by Asadi et al.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">ANTSMC for 6-DOF Manipulator (GA-Tuned)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Derives the full closed-form dynamics of a 6-revolute-joint manipulator using the Product of Exponentials formulation; screw axes, adjoint representations, and spatial inertia matrices in the Lie group SE(3) framework.</li>
-                                    <li>Implements an Adaptive Nonsingular Terminal Sliding Mode Controller (ANTSMC) in Simulink, whose sliding surface combines four weighted error terms with fractional-power nonlinearities (γ, β) to guarantee finite-time convergence without the singularity issues of standard TSMC.</li>
-                                    <li>Tunes all 11 controller parameters (λ, ν, γ, g0–g3, ε*, S0, κ, vu) simultaneously via MATLAB's genetic algorithm, minimizing log(Σe²) over 20-second simulation horizons, replacing manual trial-and-error with a principled global search over a high-dimensional gain space.</li>
-                                    <li>A linear state-feedback controller is included as a baseline for comparison.</li>
-                                </ul>
-                            </div>
-                        </div>
+                <article class="project" id="fine-tuning">
+                    <figure>
+                        <img src="Images/fine_tuning_runs.svg" width="720" height="424" alt="Accuracy of every training run by version. V1: 90.0 percent on 200 reviews. V2: 90.2, 91.5 and 93.1 percent. V3: 87.5, 93.9 and 94.0 percent. V4: 95.1, 95.2 and 95.3 percent. Untuned model: 89.1 percent.">
+                        <figcaption>Every dot is one training run. V1 was tested on 200 reviews (the line shows how sure that is), the others on 25,000.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Fine-tuning a language model on one GPU</h3>
+                        <p>An earlier recipe for Mistral-7B scored anywhere from 87% to 94%, depending only on the random seed. With learning-rate decay, larger batches and gradient clipping, three runs ended within 0.2 points of each other: <strong>95.2% on all 25,000 IMDB test reviews</strong>, up from 89.1% untuned. It trains 0.145% of the parameters (QLoRA) on 5,000 reviews.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fine-Tuning">Code</a></div>
                     </div>
-                </div>
+                    <details class="grown" open>
+                        <summary>Four versions: 90.0% to 95.2%</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Accuracy</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>QLoRA on a Mac, tested on 200 reviews</td><td class="got">90.0%, untuned 85.5%</td></tr>
+                                <tr><th scope="row">V2</th><td>The same recipe, three runs, tested on all 25,000 reviews</td><td class="got">91.6% on average (90.2 to 93.1)</td></tr>
+                                <tr><th scope="row">V3</th><td>Learns only from the answer word, with a higher learning rate</td><td class="got">91.8% on average (87.5 to 94.0)</td></tr>
+                                <tr><th scope="row">V4</th><td>A steadier optimizer: falling learning rate, larger batches, clipped gradients</td><td class="got">95.2% on average (95.1 to 95.3)</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
 
-                <!-- ===== Applied ML & LLM Systems ===== -->
-                <div class="accordion-item parent-category">
-                    <div class="accordion-header">
-                        <span class="header-title"><i class="fas fa-brain"></i> Applied ML & LLM Systems</span>
-                        <span class="chevron">&#9660;</span>
+                <article class="project" id="rl-language-models">
+                    <figure>
+                        <img src="Images/teaching_ways.svg" width="720" height="424" alt="Right answers of Qwen3-1.7B on 1,147 questions. Untrained: 33 percent. Fine-tuned on its own right answers: 47 percent. DPO: 58 percent. GRPO: 61 percent. Fine-tuned on solutions that people wrote: 67 percent.">
+                        <figcaption>1,147 test questions from company reports (FinQA). Right means within 1%, whatever the sign.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Teaching a small model to compute with rewards</h3>
+                        <p>Can a model learn to compute if it is only told whether its number is right? Yes. <strong>GRPO took Qwen3-1.7B from 33% to 61%</strong> right answers, and DPO took it to 58%. Copying worked solutions still teaches more (67%), but people have to write them first.</p>
+                        <p>Four ways of teaching learned from the same 1,600 questions, with three runs each. GRPO and DPO are written in plain PyTorch.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fine-Tuning/tree/main/finqa">Code</a></div>
                     </div>
-                    <div class="accordion-body">
+                    <details class="grown" open>
+                        <summary>Two versions: from no gain to 61% right</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>DPO and GRPO on SmolLM2-135M, scored by a reward model</td><td class="got">No gain over the base model</td></tr>
+                                <tr><th scope="row">V2</th><td>Qwen3-1.7B, rewarded for the right number. Same questions and same adapter size for every way</td><td class="got">GRPO 61%, DPO 58%, untrained 33%</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
 
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Augmenting Optimizers with NARS (Scheduler)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Introduces a learning-rate scheduler built on the Non-Axiomatic Reasoning System (NARS): loss trajectories, gradient norms, and validation accuracy are encoded as NAL beliefs with frequency-confidence truth values, and syllogistic inference (deduction, abduction, induction, revision) selects phase-specific update strategies at each step.</li>
-                                    <li>The scheduler autonomously transitions between exploration (early epochs, aggressive rate adjustments), exploitation (mid-training, stable elevated rates), and fine-tuning (late epochs, minor adjustments) — driven by detected plateaus, oscillations, and gradient trends rather than a fixed schedule.</li>
-                                    <li>Outperforms OneCycle and fixed-rate baselines across all three benchmarks: ~75% lower final loss on Rosenbrock (using plain SGD vs. Adam), +3.17% accuracy on Fashion-MNIST (85.96%), and +1.12% on CIFAR-10 (79.55%), with notably better generalization (lower validation loss) than OneCycle, which overfits.</li>
-                                    <li>A context-memory system records successful and failed actions with training-state vectors, enabling experience-based retrieval of historically effective learning rates — conceptually paralleling experience replay in RL, but with interpretable symbolic reasoning.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Quantized LoRA (QLoRA) Fine-Tuning</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Fine-tuned Mistral-7B-v0.3 (4-bit quantized) on the IMDB dataset for sentiment classification using QLoRA via the MLX framework, optimized for Apple Silicon — training on 5K examples with rank-16 adapters, dropout 0.05, and max sequence length 512.</li>
-                                    <li>Trained only ~10.48M parameters (0.145% of the model) producing a ~2.1 GB adapter against a ~3.5 GB base model, with the entire pipeline running locally on-device.</li>
-                                    <li>Achieved 90.0% test accuracy on 200 held-out reviews, a 4.5% absolute gain over base Mistral zero-shot (85.5%), demonstrating that lightweight adaptation on a small labeled set substantially closes the gap to supervised baselines.</li>
-                                    <li>Stack: Python, MLX, mlx_lm, HuggingFace Datasets, PEFT, and YAML-based hyperparameter configuration.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Multi-Domain Fraud Detection (GNN + ML)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Credit Card Fraud (284K transactions): XGBoost with scale_pos_weight outperforms SMOTE-RF on AUPRC (0.8779 vs. 0.8293); additional baselines include Isolation Forest and autoencoder-based anomaly detection, with cost-sensitive threshold optimization.</li>
-                                    <li>Bank Account Fraud (BAF, 1M accounts, NeurIPS 2022 benchmark): temporal train/test split with dummy encoding; includes an age-group fairness audit measuring false-positive rate disparity (0.03–0.24 across bins).</li>
-                                    <li>Elliptic Bitcoin (200K nodes, 234K edges): progressive architecture — GCN (AUPRC 0.545) → GraphSAGE (0.665) → hybrid pipeline stacking SAGE embeddings with raw features into XGBoost (0.754); t-SNE of the latent space reveals distinct "Fraud Islands" with peeling-chain topology.</li>
-                                    <li>The hybrid stacking approach — GNN embeddings as features for a gradient-boosted classifier — resolves ambiguous nodes that neither relational nor tabular models handle alone. <a href="https://github.com/hirsakia/Fraud-Detection.git">Full notebooks</a>.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Conversational Local RAG System (Llama 3.2 + ChromaDB)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Built a local-first RAG pipeline for private document querying using Ollama (Llama 3.2) and LangChain, with zero data leaving the machine.</li>
-                                    <li>Multi-format ingestion (PDF via PyPDFLoader + TXT) with RecursiveCharacterTextSplitter (1000-char chunks, 200 overlap) preserving semantic boundaries, stored in ChromaDB with HuggingFace embeddings (all-MiniLM-L6-v2).</li>
-                                    <li>Chat history buffer enables context-aware multi-turn conversations; answers are grounded via metadata-based source citations so users can trace every claim back to its chunk and document.</li>
-                                    <li>Designed as the baseline for a three-stage RAG evolution: V1 (basic retrieval) → V2 (hybrid + reranking) → V3 (agentic routing + SQL).</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Advanced RAG with Hybrid Retrieval & Cross-Encoder Reranking</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Extends V1 by combining semantic retrieval (ChromaDB) with keyword-based BM25 retrieval in a hybrid search pipeline, reducing failure modes where either modality alone misses relevant chunks.</li>
-                                    <li>Integrates FlashRank (cross-encoder reranker) to re-score and filter the merged candidate set, significantly reducing noise in the context window before generation.</li>
-                                    <li>Adds a contextualization layer that rewrites follow-up questions into standalone queries using conversation history, improving retrieval accuracy in multi-turn settings.</li>
-                                    <li>Together these stages yield consistently higher answer quality than single-mode retrieval, forming the retrieval backbone reused in V3's agentic architecture.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Agentic RAG: LangGraph Orchestration & SQL Integration</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Uses LangGraph to build a state-machine agent that auto-routes queries between unstructured documents (hybrid retrieval from V2) and structured PostgreSQL data via dynamic text-to-SQL generation.</li>
-                                    <li>Routing is LLM-driven: the model inspects the query and database schema metadata to decide the path, with no hard-coded keyword rules.</li>
-                                    <li>A quality-check retry loop assesses context sufficiency and triggers query expansion (3 related sub-queries) plus re-retrieval up to 2× when the initial context is inadequate.</li>
-                                    <li>Full pipeline: contextualize → route → [SQL path | docs path with expand → retrieve → rerank → quality check ↻] → generate, with chat history trimmed to the last 5 turns.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item child-project">
-                            <div class="accordion-header">
-                                <span class="header-title">Bayesian-Optimized Adsorption Modeling (JTICE, 2023)</span>
-                                <span class="chevron">&#9660;</span>
-                            </div>
-                            <div class="accordion-body">
-                                <ul>
-                                    <li>Models tetracycline adsorption removal using multi-walled carbon nanotubes functionalized with aspartic acid and polypyrrole (MWCNT-Asp-PPy), achieving a maximum adsorption capacity of 34.5 mg/g at pH 5, with >80% removal efficiency through four reuse cycles.</li>
-                                    <li>A two-layer MLP (19 Tanh → 10 ELU → linear output) with Huber loss and NADAM optimizer maps five process variables (pH, temperature, time, adsorbent dose, pollutant concentration) to adsorption capacity; Bayesian Optimization tunes 11 hyperparameters — neuron counts, activations, learning rate, dropout, batch size, and NADAM decay rates — using RMSE as the acquisition cost over 400 evaluations.</li>
-                                    <li>The optimized ANN achieves testing RMSE of 0.33 and R² of 0.9996 on 136 data points, with mean absolute percentage error of ~1.2% and successful learning of time-dependent adsorption trajectories via early stopping at ~4000 epochs.</li>
-                                    <li>Published in the <a href="https://www.sciencedirect.com/science/article/abs/pii/S1876107023000731">Journal of the Taiwan Institute of Chemical Engineers (2023)</a>.</li>
-                                </ul>
-                            </div>
-                        </div>
-
+                <article class="project" id="multi-library-sindy">
+                    <figure>
+                        <img src="Images/multi_library_sindy.svg" width="720" height="424" alt="One variable of a test system over time: noisy readings, the true path, the path found with one library for all variables, which drifts away, and the path found with own libraries, which stays on the truth.">
+                        <figcaption>One variable of a five-variable example with 5% noise. Dots are the readings.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Multi-Library SINDy: equations from noisy data</h3>
+                        <p>SINDy finds the equations behind a recording, but it offers every variable the same candidate terms, so one complicated equation burdens all the others. I give each variable its own library, which grows only while the data ask for more. On 1,800 noisy simulations this <strong>cut the average prediction error from 0.075 to 0.047</strong> of a variable's range, and found all equations exactly in 48% of them instead of 33%.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Multi-Library-SINDy">Code</a></div>
                     </div>
-                </div>
+                    <details class="grown" open>
+                        <summary>Two versions: from one worked example to 1,800 noisy simulations</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>Every variable gets a library of its own degree, chosen by hand. One worked example without noise</td><td class="got">52% fewer operations, counted on paper</td></tr>
+                                <tr><th scope="row">V2</th><td>The libraries find their own degree. 1,800 noisy simulations</td><td class="got">Prediction error 0.075 to 0.047</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
             </section>
 
-            <section id="publications" class="section">
+            <!-- ===== Research ===== -->
+            <section id="research">
+                <h2>PhD research</h2>
+                <p class="note">Battery-free implants that track chronic disease, powered and read by a wearable. Funded by the National Science Foundation (CNS-2245088).</p>
+                <dl class="research">
+                    <div><dt>When to send</dt><dd>
+                        <table class="versions years">
+                            <tbody>
+                                <tr><th scope="row">2025</th><td>Sending less often costs accuracy. A Kalman-filter controller that I co-designed decides when to send from its own prediction error: <strong>30 to 67% fewer transmissions</strong> at 88 to 94% accuracy. <em>IEEE/ACM CHASE 2025</em></td></tr>
+                                <tr><th scope="row">2026</th><td>Radio dominates an implant's energy budget. A forecaster that runs at both ends sends only when its tail error (CVaR) or drift grows too large: <strong>74 to 96% fewer transmissions</strong> on EEG, EMG and heart signals of 35 people. <em>Under review</em></td></tr>
+                                <tr><th scope="row">2026</th><td>Skipped samples must not hide a seizure. On the rebuilt EEG of 23 patients with 181 seizures, a detector missed <strong>only 1 more</strong> than on the original. Send-on-delta, at the same rate, missed 4 to 5 more. <em>Same paper</em></td></tr>
+                            </tbody>
+                        </table>
+                    </dd></div>
+                    <div><dt>Whom to charge</dt><dd>
+                        <table class="versions years">
+                            <tbody>
+                                <tr><th scope="row">2025</th><td>An implant without a battery shuts down if it is charged too late. Over up to 10,000 simulated hours, a mix of central and local control <strong>held the highest average charge with no implant running low</strong>. <em>IEEE WoWMoM 2025</em></td></tr>
+                                <tr><th scope="row">2026</th><td>The charger cannot see how much power each implant gets. A contextual bandit (Thompson sampling) learns which ones to charge together: <strong>none ran low, on about a quarter less power</strong> than a central controller (simulated, 3 of 7 at a time). <em>IEEE LCN 2026</em></td></tr>
+                            </tbody>
+                        </table>
+                    </dd></div>
+                    <div><dt>The link through the body</dt><dd>
+                        <table class="versions years">
+                            <tbody>
+                                <tr><th scope="row">2024</th><td>Magnetic coupling or ultrasound? Measured on the body and simulated inside it, magnetic coupling is steadier across frequencies and loses least at <strong>25 to 30 MHz</strong>, where ultrasound transducers are very hard to build. The body does not behave like air or any uniform material, so the usual formulas do not apply. <em>IEEE WiMob 2024</em></td></tr>
+                                <tr><th scope="row">2026</th><td>Power transfer depends on the body in between. I measured it under an approved IRB protocol and fitted a path-loss model: <strong>1.07 dB error</strong> in cross-validation, 2.6 dB on 8 unseen layouts. <em>IEEE LCN 2026</em></td></tr>
+                            </tbody>
+                        </table>
+                    </dd></div>
+                    <div><dt>Staying powered</dt><dd>
+                        <table class="versions years">
+                            <tbody>
+                                <tr><th scope="row">2024</th><td>Temperature and blood pressure pull an implant's link off resonance. A controller that only follows the sign of the change restores <strong>over 99% of peak power</strong> after a 5% component drift (Simulink). <em>IEEE DCOSS-IoT 2024</em></td></tr>
+                                <tr><th scope="row">2026</th><td>A battery-free network must restart itself after losing power. I designed the protocols and <strong>proved that they never deadlock and finish in bounded time</strong>. A restart from near-empty took 48 minutes on average in simulation. <em>In preparation</em></td></tr>
+                            </tbody>
+                        </table>
+                    </dd></div>
+                    <div><dt>Computer vision</dt><dd>
+                        <table class="versions years">
+                            <tbody>
+                                <tr><th scope="row">2026</th><td>Compressing endoscopy video can hide lesions. I wrote the encoders in C and fine-tuned DINOv2 and ConvNeXt on 43 videos. With DINOv2 (AUROC 0.945), a pixel error of at most 4 hid <strong>at most 3.3% of lesion episodes</strong>. <em>In preparation</em></td></tr>
+                            </tbody>
+                        </table>
+                    </dd></div>
+                </dl>
+            </section>
+
+            <!-- ===== More projects ===== -->
+            <section id="more">
+                <h2>More projects</h2>
+                <p class="note">Smaller or older work.</p>
+
+                <article class="project plain" id="learned-dynamics">
+                    <div>
+                        <h3>Learned dynamics for control</h3>
+                        <p>Deep reinforcement learning struggles when a system keeps changing. A sparse model, relearned while it runs, tracked a drifting oscillator <strong>as well as a neural network did</strong>, and it can still be read as equations.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/SINDy-RL">Code</a></div>
+                    </div>
+                    <details class="grown" open>
+                        <summary>Three versions: cart-pole, pendulum, and a system that keeps changing</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>Cart-pole: Q-learning that looks three steps ahead with a sparse model (one run)</td><td class="got">428 steps upright, plain DQN 123</td></tr>
+                                <tr><th scope="row">V2</th><td>Pendulum: the model finds its equation while it swings up</td><td class="got">Upright. A model fitted only once got stuck</td></tr>
+                                <tr><th scope="row">V3</th><td>An oscillator whose stiffness and damping keep changing</td><td class="got">Squared error 0.18, neural network 0.17, DQN 11.15</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
+
+                <article class="project plain" id="nars">
+                    <div>
+                        <h3>A learning-rate scheduler that reasons</h3>
+                        <p>It holds beliefs about what helps the training, each with a confidence (non-axiomatic logic, NARS), and uses them to change the learning rate. <strong>Every change comes with its reason.</strong> It beat the usual OneCycle schedule on Fashion-MNIST, but not yet on CIFAR-10.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/NARS-Optimizer">Code</a></div>
+                    </div>
+                    <details class="grown" open>
+                        <summary>Five versions so far: from a test function to CIFAR-10</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V1</th><td>Rules and a line search, on the Rosenbrock test function</td><td class="got">Final loss 75% below Adam with OneCycle</td></tr>
+                                <tr><th scope="row">V2</th><td>The full logic, on Fashion-MNIST</td><td class="got">86.0%, OneCycle 82.5%</td></tr>
+                                <tr><th scope="row">V3</th><td>A better network, and OneCycle with better settings. Also on CIFAR-10</td><td class="got">92.1%, OneCycle 91.8%. On CIFAR-10 at best 79.5%, OneCycle 80.8%</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
+
+                <article class="project plain" id="portfolio">
+                    <div>
+                        <h3>Portfolios with small tail losses</h3>
+                        <p>Portfolios in equal parts fall hard in a crisis. Choosing the parts with the smallest expected tail loss (CVaR) <strong>cut the worst fall from 40% to 29%</strong>, for 0.7 points less return a year (four sets of funds, 2007 to 2026, after costs).</p>
+                        <div class="more"><a href="https://github.com/hirsakia/SINDy-Portfolio-Optimization">Code</a></div>
+                    </div>
+                    <details class="grown" open>
+                        <summary>Ten versions: from a crisis warning to small tail losses</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V8</th><td>A SINDy model warns of a crisis, then the portfolio limits its tail loss</td><td class="got">Sharpe ratio 1.10, momentum 0.84 (US funds)</td></tr>
+                                <tr><th scope="row">V9</th><td>A better volatility forecast changed nothing: the forecasts never reached the portfolio</td><td class="got">The same</td></tr>
+                                <tr><th scope="row">V10</th><td>Errors in the backtest fixed. The gain came from the tail loss, not from the warning</td><td class="got">Sharpe ratio 0.63, equal parts 0.51 (all four sets)</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
+
+                <article class="project plain" id="time-series">
+                    <div>
+                        <h3>Anomalies in server data</h3>
+                        <p>It compares every stretch of a server's load with that server's own past, and asks a language model to explain what stands out.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Time-series-RAG">Code</a></div>
+                    </div>
+                    <details class="grown" open>
+                        <summary>Seven versions: from made-up data to real servers</summary>
+                        <table class="versions">
+                            <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">V2</th><td>Finds similar episodes in data that I had made up</td><td class="got">99% of the matches right</td></tr>
+                                <tr><th scope="row">V7</th><td>Ten real Amazon servers, without a look at future data</td><td class="got">AUC 0.68, a z-score 0.58. 264 queries a second</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </article>
+
+                <dl class="research">
+                    <div><dt>A physics-informed neural network for the heart</dt><dd>It learns how an electrical wave crosses heart tissue from the equations alone, without any simulation data. Its average error is 0.02 on a scale of 0 to 1, and <strong>removing 80% of its weights made it 8% more accurate</strong> (one run). From 500 sensor readings it came within 16% of the tissue's conductivity, though longer training drifted away again. <em><a href="https://github.com/hirsakia/PINN">Code</a></em></dd></div>
+                    <div><dt>A robot arm with six joints</dt><dd>At the CAST lab, I derived the full dynamics of the arm (product of exponentials) and wrote an adaptive sliding-mode controller for it in Simulink. A genetic algorithm tunes its 11 parameters at once.</dd></div>
+                    <div><dt>Why TD learning converges</dt><dd>A proof for linear function approximation with grouped states: neither the number of features nor the exact update distribution matters. <em><a href="blog_post_1.html">Blog post</a></em></dd></div>
+                </dl>
+            </section>
+
+            <section id="independent">
+                <h2>Independent research</h2>
+                <p class="note">Published apart from my master's and PhD projects.</p>
+                <dl class="research">
+                    <div><dt>A nonlinear model of the economy</dt><dd>Inflation, unemployment and growth drive each other in nonlinear ways. I wrote the code that extracts a sparse nonlinear model from Federal Reserve data (SINDy with control), trained on 1960 to 2010 and <strong>tested on 2011 to 2022</strong>. It has only six terms. In it, higher interest rates mostly widen the range in which inflation stays stable. <em>Computational Economics, 2025</em></dd></div>
+                    <div><dt>A neural network for water treatment</dt><dd>How much antibiotic a filter material removes takes many lab runs to map. A neural network with 11 hyperparameters set by Bayesian optimization predicts it with a <strong>test error (RMSE) of 0.33 mg/g</strong>, on capacities up to 34.5 mg/g (R² 0.9996). <em>J. Taiwan Inst. Chem. Eng., 2023</em></dd></div>
+                </dl>
+            </section>
+
+            <!-- ===== Publications ===== -->
+            <section id="publications">
                 <h2>Publications</h2>
-                <div class="pub-list">
-                    <div class="pub-item">
-                        <span class="pub-year">2025</span>
-                        <div class="pub-detail">
-                            <strong>Energy transfer strategies in magnetic resonance based intrabody networks</strong><br>
-                            <em>WoWMoM</em> <a href="https://ieeexplore.ieee.org/abstract/document/11026998" target="_blank">DOI</a>
-                        </div>
-                    </div>
-                    <div class="pub-item">
-                        <span class="pub-year">2025</span>
-                        <div class="pub-detail">
-                            <strong>Energy efficiency and communication accuracy tradeoff in intra-body networks</strong><br>
-                            <em>IEEE/ACM CHASE</em> <a href="https://doi.org/10.1145/3721201.3721411" target="_blank">DOI</a>
-                        </div>
-                    </div>
-                    <div class="pub-item">
-                        <span class="pub-year">2025</span>
-                        <div class="pub-detail">
-                            <strong>Introducing a Nonlinear Macroeconomic Model Based on TE, SINDYC, and Phase Plane Analysis</strong><br>
-                            <em>Computational Economics</em> <a href="https://link.springer.com/article/10.1007/s10614-025-11012-0" target="_blank">DOI</a>
-                        </div>
-                    </div>
-                    <div class="pub-item">
-                        <span class="pub-year">2024</span>
-                        <div class="pub-detail">
-                            <strong>Autotuning of resonant magnetic induction communications</strong><br>
-                            <em>IEEE DCOSS-IoT</em> <a href="https://ieeexplore.ieee.org/document/10621507" target="_blank">DOI</a>
-                        </div>
-                    </div>
-                    <div class="pub-item">
-                        <span class="pub-year">2024</span>
-                        <div class="pub-detail">
-                            <strong>A study of magnetic resonance and ultrasound based through-the-body communications</strong><br>
-                            <em>IEEE WiMob</em> <a href="https://ieeexplore.ieee.org/abstract/document/10770313" target="_blank">DOI</a>
-                        </div>
-                    </div>
-                    <div class="pub-item">
-                        <span class="pub-year">2023</span>
-                        <div class="pub-detail">
-                            <strong>Adsorption modeling of tetracycline removal by multi-walled carbon nanotube functionalized with aspartic acid and poly-pyrrole using Bayesian optimized artificial neural network</strong><br>
-                            <em>JTICE</em> <a href="https://www.sciencedirect.com/science/article/abs/pii/S1876107023000731" target="_blank">DOI</a>
-                        </div>
-                    </div>
+                <p class="note">Eight published papers, four as first author. One more is under review and two are in preparation.</p>
+
+                <div class="pub">
+                    <p class="title">Multi-Receiver Characterization and Power Allocation for Wireless Power Transfer in Intra-Body Networks</p>
+                    <p><b>H. Kia</b>, K. Kant. <em>IEEE LCN, 2026</em> <a class="doi" href="https://doi.org/10.1109/LCN67947.2026.11660768">DOI</a></p>
                 </div>
+                <div class="pub">
+                    <p class="title">Chronic Disease Management Networks</p>
+                    <p>K. Kant, <b>H. Kia</b>. <em>ACM ICS Workshops, 2026</em> <a class="doi" href="https://doi.org/10.1145/3774895.3815156">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Energy Efficiency and Communication Accuracy Tradeoff in Intra-body Networks</p>
+                    <p>P. Pandit, <b>H. Kia</b>, K. Kant. <em>IEEE/ACM CHASE, 2025</em> <a class="doi" href="https://doi.org/10.1145/3721201.3721411">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Energy Transfer Strategies in Magnetic Resonance Based Intrabody Networks</p>
+                    <p><b>H. Kia</b>, P. Pandit, K. Kant. <em>IEEE WoWMoM, 2025</em> <a class="doi" href="https://doi.org/10.1109/WoWMoM65615.2025.00047">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Introducing a Nonlinear Macroeconomic Model Based on TE, SINDYC, and Phase Plane Analysis</p>
+                    <p>M. Yazdanpanah, B. Moaveni, M. Siahi, S. Barak, S. Soleimani, <b>H. Kia</b>. <em>Computational Economics, 2025</em> <a class="doi" href="https://doi.org/10.1007/s10614-025-11012-0">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">A Study of Magnetic Resonance and Ultrasound based Through-the-body Communications</p>
+                    <p><b>H. Kia</b>, R. K. Gulati Walia, K. Kant. <em>IEEE WiMob, 2024</em> <a class="doi" href="https://doi.org/10.1109/WiMob61911.2024.10770313">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Autotuning of Resonant Magnetic Induction Communications</p>
+                    <p><b>H. Kia</b>, K. Kant. <em>IEEE DCOSS-IoT, 2024</em> <a class="doi" href="https://doi.org/10.1109/DCOSS-IoT61029.2024.00036">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Adsorption modeling of tetracycline removal by multi-walled carbon nanotube functionalized with aspartic acid and poly-pyrrole using Bayesian optimized artificial neural network</p>
+                    <p>A. Khazaie, <b>H. Kia</b>, E. Moniri, A. H. Hassani, M. Miralinaghi. <em>Journal of the Taiwan Institute of Chemical Engineers, 2023</em> <a class="doi" href="https://doi.org/10.1016/j.jtice.2023.104743">DOI</a></p>
+                </div>
+
+                <p class="note">NSF Travel Award, IEEE/ACM CHASE 2025. Peer reviewer for Sustainable Computing, 2025.</p>
             </section>
-        </div>
+
+        </main>
     </div>
 
-    <footer>
-        &copy; <span id="year"></span> Hirsa Kia. All rights reserved.
-    </footer>
+    <footer>&copy; Hirsa Kia</footer>
 
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        document.querySelectorAll('.accordion-header').forEach(header => {
-            header.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const body = header.nextElementSibling;
-                const isOpen = header.classList.toggle('open');
-                body.classList.toggle('open');
-            });
-        });
+        // On a phone, the version tables start folded. Their titles already say how far each project came.
+        if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll("details.grown").forEach(d => d.open = false);
     </script>
+
 </body>
 </html>
