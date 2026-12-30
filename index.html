@@ -13,89 +13,168 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://hirsakia.github.io/">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0 auto; max-width: 720px; padding: 4.5rem 1.5rem 4rem; background: #1F1F1F; color: #E6E6E6; font: 400 1.0625rem/1.55 'Inter', -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-        a { color: inherit; text-decoration-color: #6A6A6A; text-underline-offset: .2em; }
-        a:hover { color: #8AB4F8; text-decoration-color: currentColor; }
-        :focus-visible { outline: 2px solid #D4C4A8; outline-offset: 3px; border-radius: 3px; }
-        header { display: flex; align-items: center; gap: 1rem; }
-        header img { width: 64px; height: 64px; border-radius: 50%; }
-        h1 { font-size: 1.0625rem; margin: 0; }
-        header p { margin: 0; color: #B5B5B5; }
-        .essence { font-size: clamp(1.7rem, 5.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; margin: 2.2rem 0 1.2rem; text-wrap: balance; }
-        .links { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; padding: 0; margin: 1.2rem 0 0; list-style: none; }
-        h2 { font-size: .95rem; font-weight: 400; color: #B5B5B5; margin: 3.6rem 0 .4rem; }
-        .rows { margin: 0; padding: 0; list-style: none; }
-        .rows li { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); gap: 1.2rem; align-items: baseline; padding: .85rem 0; border-top: 1px solid #3A3A3A; }
-        .rows b { font-size: 1.5rem; letter-spacing: -.02em; color: #8AB4F8; white-space: nowrap; }
-        .rows small { font-size: .95rem; font-weight: 400; letter-spacing: 0; color: #B5B5B5; }
-        .rows a, .papers a { font-weight: 700; }
-        .rows p { margin: 0; }
-        .papers { margin: 0; padding: 0; list-style: none; }
-        .papers li { padding: .5rem 0; border-top: 1px solid #3A3A3A; }
-        .papers a { font-weight: 400; }
-        .papers span { color: #B5B5B5; white-space: nowrap; }
-        .quiet { color: #B5B5B5; margin: 1rem 0 0; }
-        @media (max-width: 520px) { body { padding-top: 2.5rem; } .rows li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header id="about">
-        <img src="Images/IMG_2420.JPG" alt="" width="64" height="64">
-        <div>
+    <nav>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="blog.html">Blog</a>
+        <a href="cv.pdf">CV</a>
+    </nav>
+
+    <div class="page">
+
+        <header class="me">
+            <img src="Images/IMG_2420.JPG" alt="Hirsa Kia" width="150" height="150">
             <h1>Hirsa Kia</h1>
             <p>PhD candidate in computer science, Temple University</p>
-        </div>
-    </header>
-
-    <main>
-        <p class="essence">I'm curious about what hides in data, and I build models that find it.</p>
-        <ul class="links">
-            <li><a href="mailto:hirsa.kia@temple.edu">Email</a></li>
-            <li><a href="cv.pdf">CV</a></li>
-            <li><a href="https://github.com/hirsakia">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/hirsakia/">LinkedIn</a></li>
-            <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&amp;hl=en">Scholar</a></li>
-            <li><a href="blog.html">Blog</a></li>
-        </ul>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <ul class="rows">
-                <li><b>65 <small>vs 3</small></b><p><a href="https://github.com/hirsakia/Fraud-Detection">Fraud detection</a><br>Real frauds in the top 100 alerts, after retraining.</p></li>
-                <li><b>73% <small>vs 15%</small></b><p><a href="https://github.com/hirsakia/AlphaWeave">AlphaWeave</a><br>Supply links right, against keyword search. <a href="alphaweave/index.html" style="font-weight:400">See the map</a></p></li>
-                <li><b>74% <small>vs 47%</small></b><p><a href="https://github.com/hirsakia/RAG">Report search</a><br>Finance questions right, against plain search.</p></li>
-                <li><b>61% <small>vs 33%</small></b><p><a href="https://github.com/hirsakia/Fine-Tuning">Fine-tuning</a><br>Finance questions right, after learning from rewards.</p></li>
-                <li><b>48% <small>vs 33%</small></b><p><a href="https://github.com/hirsakia/Multi-Library-SINDy">Multi-Library SINDy</a><br>Noisy recordings with every equation found.</p></li>
+            <ul>
+                <li><a href="mailto:hirsa.kia@temple.edu"><i class="fas fa-envelope" aria-hidden="true"></i>hirsa.kia@temple.edu</a></li>
+                <li><a href="https://github.com/hirsakia"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/hirsakia/"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                <li><a href="https://scholar.google.com/citations?user=sjYygyUAAAAJ&amp;hl=en"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
             </ul>
-            <p class="quiet">More: <a href="https://github.com/hirsakia/SINDy-Portfolio-Optimization">portfolios</a>, <a href="https://github.com/hirsakia/SINDy-RL">control</a>, <a href="https://github.com/hirsakia/Time-series-RAG">server anomalies</a>, <a href="https://github.com/hirsakia/NARS-Optimizer">learning rates</a>, <a href="https://github.com/hirsakia/PINN">heart waves</a></p>
-        </section>
+        </header>
 
-        <section id="research">
-            <h2>PhD research: medical implants without batteries</h2>
-            <ul class="rows">
-                <li><b>74–96%</b><p>Fewer radio messages from an implant.</p></li>
-                <li><b>+1 <small>of 181</small></b><p>The only extra seizure missed because of it.</p></li>
-                <li><b>¼</b><p>Less power to keep every implant charged, in simulation.</p></li>
-            </ul>
-        </section>
+        <main>
 
-        <section id="publications">
-            <h2>Publications</h2>
-            <ul class="papers">
-                <li><a href="https://doi.org/10.1109/LCN67947.2026.11660768" title="Multi-Receiver Characterization and Power Allocation for Wireless Power Transfer in Intra-Body Networks">Power allocation for implants</a> <span>IEEE LCN 2026</span></li>
-                <li><a href="https://doi.org/10.1145/3774895.3815156" title="Chronic Disease Management Networks">Chronic disease management networks</a> <span>ACM ICS Workshops 2026</span></li>
-                <li><a href="https://doi.org/10.1145/3721201.3721411" title="Energy Efficiency and Communication Accuracy Tradeoff in Intra-body Networks">Energy against accuracy in body networks</a> <span>IEEE/ACM CHASE 2025</span></li>
-                <li><a href="https://doi.org/10.1109/WoWMoM65615.2025.00047" title="Energy Transfer Strategies in Magnetic Resonance Based Intrabody Networks">Energy transfer strategies</a> <span>IEEE WoWMoM 2025</span></li>
-                <li><a href="https://doi.org/10.1007/s10614-025-11012-0" title="Introducing a Nonlinear Macroeconomic Model Based on TE, SINDYC, and Phase Plane Analysis">A nonlinear model of the economy</a> <span>Computational Economics 2025</span></li>
-                <li><a href="https://doi.org/10.1109/WiMob61911.2024.10770313" title="A Study of Magnetic Resonance and Ultrasound based Through-the-body Communications">Magnetic and ultrasound links through the body</a> <span>IEEE WiMob 2024</span></li>
-                <li><a href="https://doi.org/10.1109/DCOSS-IoT61029.2024.00036" title="Autotuning of Resonant Magnetic Induction Communications">Autotuning wireless links</a> <span>IEEE DCOSS-IoT 2024</span></li>
-                <li><a href="https://doi.org/10.1016/j.jtice.2023.104743" title="Adsorption modeling of tetracycline removal using Bayesian optimized artificial neural network">A neural network for water treatment</a> <span>JTICE 2023</span></li>
-            </ul>
-        </section>
-    </main>
+            <section id="about" class="about">
+                <p class="lead">I'm curious about what hides in data, and I build models that find it.</p>
+            </section>
+
+            <section id="research">
+                <h2>PhD research</h2>
+                <p class="note">Medical implants without batteries. Advised by <a href="https://www.kkant.net">Krishna Kant</a>.</p>
+                <dl class="research">
+                    <div><dt>When to send</dt><dd>An implant sends data only when its forecast goes wrong: <strong>74 to 96% fewer messages</strong>, and only 1 more of 181 seizures missed. <em>Under review</em></dd></div>
+                    <div><dt>Whom to charge</dt><dd>A bandit learns which implants to charge together, on <strong>about a quarter less power</strong> than a central controller, in simulation. <em>IEEE LCN 2026</em></dd></div>
+                    <div><dt>The link through the body</dt><dd>Wireless loss measured on the body and modeled with <strong>1.07 dB error</strong> in cross-validation. <em>IEEE LCN 2026</em></dd></div>
+                    <div><dt>Staying in tune</dt><dd>A controller that restores <strong>over 99% of peak power</strong> when a link drifts, in simulation. <em>IEEE DCOSS-IoT 2024</em></dd></div>
+                    <div><dt>Computer vision</dt><dd>Endoscopy video, compressed so that <strong>at most 3.3% of lesion episodes</strong> are hidden. <em>In preparation</em></dd></div>
+                </dl>
+            </section>
+
+            <section id="projects">
+                <h2>Independent projects</h2>
+
+                <article class="project wide" id="alphaweave">
+                    <figure>
+                        <a href="alphaweave/index.html">
+                            <picture>
+                                <source media="(max-width: 600px)" srcset="Images/supply_map_tall.webp" width="780" height="960">
+                                <img src="Images/supply_map_wide.webp" width="1880" height="1000" alt="A network of supply links between companies. It falls into groups such as cloud and internet around Amazon, Google and Microsoft, drugs and health around Pfizer and Roche, retail around Walmart, aircraft and defense around Boeing and Airbus, chips around TSMC and Nvidia, and cars around Ford.">
+                            </picture>
+                        </a>
+                    </figure>
+                    <div>
+                        <h3>AlphaWeave: who supplies whom</h3>
+                        <p>Read from 27,000 annual reports by a small model. <strong>73% of its links are right</strong>, keyword search gets 15%.</p>
+                        <div class="more"><a href="alphaweave/index.html">Explore the map</a><a href="https://github.com/hirsakia/AlphaWeave">Code</a></div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <figure><img src="Images/fraud_alerts.svg" width="720" height="424" alt="The 100 highest alerts after the market shutdown. Trained once: 3 are real fraud. Retrained every two weeks: 65 are real fraud."></figure>
+                    <div>
+                        <h3>Fraud detection</h3>
+                        <p>Fraud tactics change. Retraining every two weeks raised real frauds in the top 100 alerts <strong>from 3 to 65</strong>.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fraud-Detection">Code</a></div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <figure><img src="Images/rag_agent_answers.svg" width="720" height="424" alt="Answers to 100 test questions. Plain vector search: 47 percent right, 38 percent no answer, 15 percent wrong. V8: 63 percent right, 15 percent no answer, 22 percent wrong. V11: 74 percent right, 4 percent no answer, 23 percent wrong."></figure>
+                    <div>
+                        <h3>Questions about company reports</h3>
+                        <p>Searches 54,000 pages on one GPU. <strong>74% right</strong>, plain search 47%.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/RAG">Code</a></div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <figure><img src="Images/teaching_ways.svg" width="720" height="424" alt="Right answers of Qwen3-1.7B on 1,147 questions. Untrained: 33 percent. Fine-tuned on its own right answers: 47 percent. DPO: 58 percent. GRPO: 61 percent. Fine-tuned on solutions that people wrote: 67 percent."></figure>
+                    <div>
+                        <h3>Learning from rewards</h3>
+                        <p>A small model is told only whether its number is right, and goes <strong>from 33% to 61% right</strong>.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fine-Tuning/tree/main/finqa">Code</a></div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <figure><img src="Images/fine_tuning_runs.svg" width="720" height="424" alt="Accuracy of every training run by version. V1: 90.0 percent on 200 reviews. V2: 90.2, 91.5 and 93.1 percent. V3: 87.5, 93.9 and 94.0 percent. V4: 95.1, 95.2 and 95.3 percent. Untuned model: 89.1 percent."></figure>
+                    <div>
+                        <h3>Fine-tuning on one GPU</h3>
+                        <p>Mistral-7B on 25,000 movie reviews: <strong>95.2% right</strong>, up from 89.1%.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Fine-Tuning">Code</a></div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <figure><img src="Images/multi_library_sindy.svg" width="720" height="424" alt="One variable of a test system over time: noisy readings, the true path, the path found with one library for all variables, which drifts away, and the path found with own libraries, which stays on the truth."></figure>
+                    <div>
+                        <h3>Equations from noisy data</h3>
+                        <p>Each variable gets its own library of terms. All equations are right in <strong>48% of recordings instead of 33%</strong>.</p>
+                        <div class="more"><a href="https://github.com/hirsakia/Multi-Library-SINDy">Code</a></div>
+                    </div>
+                </article>
+            </section>
+
+            <section id="more">
+                <h2>More projects</h2>
+                <dl class="research">
+                    <div><dt><a href="https://github.com/hirsakia/SINDy-RL">Learned dynamics for control</a></dt><dd>Learns a system's equations while controlling it.</dd></div>
+                    <div><dt><a href="https://github.com/hirsakia/SINDy-Portfolio-Optimization">Portfolios with small tail losses</a></dt><dd>Average worst fall 29% instead of 40%.</dd></div>
+                    <div><dt><a href="https://github.com/hirsakia/NARS-Optimizer">A learning-rate scheduler that reasons</a></dt><dd>Every change comes with its reason.</dd></div>
+                    <div><dt><a href="https://github.com/hirsakia/Time-series-RAG">Anomalies in server data</a></dt><dd>Compares a server with its own past.</dd></div>
+                    <div><dt><a href="https://github.com/hirsakia/PINN">A neural network for heart waves</a></dt><dd>Learns from the equations alone.</dd></div>
+                </dl>
+            </section>
+
+            <section id="publications">
+                <h2>Publications</h2>
+
+                <div class="pub">
+                    <p class="title">Multi-Receiver Characterization and Power Allocation for Wireless Power Transfer in Intra-Body Networks</p>
+                    <p><b>H. Kia</b>, K. Kant. <em>IEEE LCN, 2026</em> <a class="doi" href="https://doi.org/10.1109/LCN67947.2026.11660768">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Chronic Disease Management Networks</p>
+                    <p>K. Kant, <b>H. Kia</b>. <em>ACM ICS Workshops, 2026</em> <a class="doi" href="https://doi.org/10.1145/3774895.3815156">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Energy Efficiency and Communication Accuracy Tradeoff in Intra-body Networks</p>
+                    <p>P. Pandit, <b>H. Kia</b>, K. Kant. <em>IEEE/ACM CHASE, 2025</em> <a class="doi" href="https://doi.org/10.1145/3721201.3721411">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Energy Transfer Strategies in Magnetic Resonance Based Intrabody Networks</p>
+                    <p><b>H. Kia</b>, P. Pandit, K. Kant. <em>IEEE WoWMoM, 2025</em> <a class="doi" href="https://doi.org/10.1109/WoWMoM65615.2025.00047">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Introducing a Nonlinear Macroeconomic Model Based on TE, SINDYC, and Phase Plane Analysis</p>
+                    <p>M. Yazdanpanah, B. Moaveni, M. Siahi, S. Barak, S. Soleimani, <b>H. Kia</b>. <em>Computational Economics, 2025</em> <a class="doi" href="https://doi.org/10.1007/s10614-025-11012-0">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">A Study of Magnetic Resonance and Ultrasound based Through-the-body Communications</p>
+                    <p><b>H. Kia</b>, R. K. Gulati Walia, K. Kant. <em>IEEE WiMob, 2024</em> <a class="doi" href="https://doi.org/10.1109/WiMob61911.2024.10770313">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Autotuning of Resonant Magnetic Induction Communications</p>
+                    <p><b>H. Kia</b>, K. Kant. <em>IEEE DCOSS-IoT, 2024</em> <a class="doi" href="https://doi.org/10.1109/DCOSS-IoT61029.2024.00036">DOI</a></p>
+                </div>
+                <div class="pub">
+                    <p class="title">Adsorption modeling of tetracycline removal by multi-walled carbon nanotube functionalized with aspartic acid and poly-pyrrole using Bayesian optimized artificial neural network</p>
+                    <p>A. Khazaie, <b>H. Kia</b>, E. Moniri, A. H. Hassani, M. Miralinaghi. <em>Journal of the Taiwan Institute of Chemical Engineers, 2023</em> <a class="doi" href="https://doi.org/10.1016/j.jtice.2023.104743">DOI</a></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>&copy; Hirsa Kia</footer>
 
 </body>
 </html>
